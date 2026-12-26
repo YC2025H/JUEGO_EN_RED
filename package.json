@@ -1,17 +1,21 @@
 {
-  "name": "JUEGO_EN_RED",
+  "name": "juego_en_red",
   "version": "1.0.0",
-  "description": "",
+  "description": "<p align=\"center\">\r   <img src=\"/public/assets/img/LOGOTYPE/logotype.png\" alt=\"Logotipo de Empresa\" width=\"400\">\r </p>",
+  "type": "module",
   "scripts": {
     "build": "webpack --mode production",
     "dev": "webpack serve --mode development",
+    "server": "node src/server/index.js",
     "watch": "webpack --watch",
-    "start": "npm run build && serve dist"
+    "start": "npm run build && npm run server"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "express": "^4.22.3",
+    "express4": "^0.0.1",
     "phaser": "^3.88.2",
     "serve": "^14.2.6"
   },
@@ -21,5 +25,14 @@
     "webpack": "^5.112.2",
     "webpack-cli": "^7.3.1",
     "webpack-dev-server": "^6.0.0"
-  }
+  },
+  "main": "webpack.config.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YC2025H/JUEGO_EN_RED.git"
+  },
+  "bugs": {
+    "url": "https://github.com/YC2025H/JUEGO_EN_RED/issues"
+  },
+  "homepage": "https://github.com/YC2025H/JUEGO_EN_RED#readme"
 }
