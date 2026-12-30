@@ -1,7 +1,7 @@
 export class TimeManager {
 
     constructor() {
-        this.serverTime = '';
+        this.serverTime = 'Conectando...';
     }
 
     async fetchServerTime() {

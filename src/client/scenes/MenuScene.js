@@ -1,4 +1,6 @@
-import Phaser from 'phaser';
+import Phaser, { Time } from 'phaser';
+
+import { timeManager } from '../managers/TimeManager';
 
 import { AssetsPreloader } from '../preloader/AssetsPreloader.js';
 
@@ -20,10 +22,10 @@ export class MenuScene extends Phaser.Scene {
             kika: { up: KeyCodes.UP, left: KeyCodes.LEFT, right: KeyCodes.RIGHT }
         };
 
-        if(this.registry.get('moveControls')==null){
+        if (this.registry.get('moveControls') == null) {
             this.registry.set('moveControls', defaultControls);
         }
-        
+
 
         if (!this.sound.get('music')) {
             this.audio = this.sound.add('music', { loop: true, volume: 0.5 });
@@ -40,6 +42,21 @@ export class MenuScene extends Phaser.Scene {
             fontSize: '100px',
             color: '#000000'
         }).setOrigin(0.5);
+
+        //Ver conexion
+        this.connectedText = this.add.text(25, 25, 'Conectando...', {
+            fontSize: '30px',
+            color: '#000000'
+        });
+        timeManager.fetchServerTime();
+
+        this.time.addEvent({
+            delay:4000,
+            callback:() =>{
+                timeManager.fetchServerTime();
+            },
+            loop:true
+        });
 
         const localBtn = this.add.image(centerX + 400, 460, 'Button')
             .setOrigin(0.5)
@@ -113,6 +130,10 @@ export class MenuScene extends Phaser.Scene {
         //    this.scene.pause();
         //    this.scene.launch('SettingsScene');
         //});
+    }
+
+    update() {
+        this.connectedText.setText(timeManager.serverTime);
     }
 
 }
