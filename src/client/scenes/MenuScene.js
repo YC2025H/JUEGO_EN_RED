@@ -37,7 +37,7 @@ export class MenuScene extends Phaser.Scene {
 
         this.add.image(centerX, centerY, 'menu_background').setOrigin(0.5);
 
-        this.add.text(centerX + 400, 270, 'Menú', {
+        this.add.text(centerX + 400, 230, 'Menú', {
             fontFamily: 'Font',
             fontSize: '100px',
             color: '#000000'
@@ -51,26 +51,30 @@ export class MenuScene extends Phaser.Scene {
         timeManager.fetchServerTime();
 
         this.time.addEvent({
-            delay:4000,
-            callback:() =>{
+            delay: 10000,
+            callback: () => {
                 timeManager.fetchServerTime();
             },
-            loop:true
+            loop: true
         });
 
-        const localBtn = this.add.image(centerX + 400, 460, 'Button')
+        const localBtn = this.add.image(centerX + 400, 400, 'Button')
             .setOrigin(0.5)
             .setInteractive({ useHandCursor: true });
 
-        const creditsBtn = this.add.image(centerX + 400, 760, 'Button')
+        const redBtn = this.add.image(centerX + 400, 540, 'Button')
             .setOrigin(0.5)
             .setInteractive({ useHandCursor: true });
 
-        const optionsBtn = this.add.image(centerX + 400, 610, 'Button')
+        const creditsBtn = this.add.image(centerX + 400, 820, 'Button')
             .setOrigin(0.5)
             .setInteractive({ useHandCursor: true });
 
-        const LocalBotton = this.add.text(centerX + 400, 450, 'Juego local', {
+        const optionsBtn = this.add.image(centerX + 400, 680, 'Button')
+            .setOrigin(0.5)
+            .setInteractive({ useHandCursor: true });
+
+        const LocalBotton = this.add.text(centerX + 400, 400, 'Juego local', {
             fontFamily: 'Font',
             fontSize: '40px',
             color: '#000000'
@@ -88,7 +92,25 @@ export class MenuScene extends Phaser.Scene {
         const audiob = this.sound.add('buttonEffect', { loop: false, volume: 1 });
         audiob.play();
 
-        const CreditsButton = this.add.text(centerX + 400, 750, 'Créditos', {
+        const RedBotton = this.add.text(centerX + 400, 540, 'Juego Red', {
+            fontFamily: 'Font',
+            fontSize: '40px',
+            color: '#000000'
+        }).setOrigin(0.5)
+            .setInteractive({ useHandCursor: true })
+        redBtn.on('pointerover', () => {
+            RedBotton.setScale(1.1);
+            redBtn.setScale(1.1);
+        });
+        redBtn.on('pointerout', () => {
+            RedBotton.setScale(1);
+            redBtn.setScale(1);
+        })
+        redBtn.on('pointerdown', () => this.scene.start('LoginScene'));
+        const audior = this.sound.add('buttonEffect', { loop: false, volume: 1 });
+        audior.play();
+
+        const CreditsButton = this.add.text(centerX + 400, 820, 'Créditos', {
             fontFamily: 'Font',
             fontSize: '40px',
             color: '#000000'
@@ -106,7 +128,7 @@ export class MenuScene extends Phaser.Scene {
         const audioc = this.sound.add('buttonEffect', { loop: false, volume: 1 });
         audioc.play();
 
-        const OpcionesBotton = this.add.text(centerX + 400, 600, 'Opciones', {
+        const OpcionesBotton = this.add.text(centerX + 400, 680, 'Opciones', {
             fontFamily: 'Font',
             fontSize: '40px',
             color: '#000000'

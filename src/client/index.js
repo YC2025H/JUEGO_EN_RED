@@ -9,6 +9,7 @@ import { InstrucMoveScene } from './scenes/InstrucMoveScene.js';
 import { InstrucAimScene } from './scenes/InstrucAimScene.js';
 import { SettingsMoveScene } from './scenes/SettingsMoveScene.js';
 import { FailScene} from './scenes/FailScene.js';
+import { LoginScene } from './scenes/LoginScene.js';
 
 const config = {
     type: Phaser.AUTO,      // WebGL if available; otherwise, Canvas
@@ -25,7 +26,7 @@ const config = {
             gravity: { y: 300 }, debug: false
         }
     },
-    scene: [MenuScene,  FailScene,  GameScene,  InstrucAimScene, PauseScene, SettingsMoveScene, InstrucMoveScene,  FinalScene, SettingsScene, CreditsScene]      // The first scene starts automatically
+    scene: [MenuScene, LoginScene,  FailScene,  GameScene,  InstrucAimScene, PauseScene, SettingsMoveScene, InstrucMoveScene,  FinalScene, SettingsScene, CreditsScene]      // The first scene starts automatically
 };
 
 const game = new Phaser.Game(config);
